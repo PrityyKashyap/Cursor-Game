@@ -1,0 +1,69 @@
+/* ===== Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #111111;
+    min-height: 100vh;
+    overflow: hidden;
+    cursor: none; /* hide the default cursor */
+}
+
+/* ===== Custom Cursor ===== */
+#custom-cursor {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-2px, -2px);
+}
+
+/* Arrow cursor drawn with CSS clip-path */
+#custom-cursor::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 9px solid white;
+    border-right: 4px solid transparent;
+    border-bottom: 16px solid transparent;
+    top: 0;
+    left: 0;
+}
+
+/* ===== Dot ===== */
+.dot {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+
+    /* Smooth glide toward cursor */
+    transition:
+        left 0.05s ease-out,
+        top 0.05s ease-out,
+        opacity 1.2s ease,
+        width 0.3s ease,
+        height 0.3s ease;
+
+    opacity: 1;
+}
+
+/* ===== Centered hint text ===== */
+.hint {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.25);
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    pointer-events: none;
+    user-select: none;
+}
